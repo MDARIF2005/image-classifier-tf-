@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Image Recognition AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>Build an AI That Sees</h1>
+      <p class="tagline">Upload an image and let the model predict the class.</p>
+    </header>
+
+    <main class="card">
+      <form method="post" enctype="multipart/form-data" class="form">
+        <label class="dropzone">
+          <input type="file" name="file" required accept="image/*" />
+          <div class="dropzone-content">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 13v6H5v-6H3v6a2 2 0 0 0 2 2h14a2 
+                       2 0 0 0 2-2v-6h-2zM11 6.414V16h2V6.414l3.293 
+                       3.293 1.414-1.414L12 2.586 6.293 8.293l1.414 
+                       1.414L11 6.414z"/>
+            </svg>
+            <div>
+              <strong>Click to choose</strong> or drag & drop
+              <div class="hint">PNG, JPG, JPEG</div>
+            </div>
+          </div>
+        </label>
+        <button type="submit" class="btn">Predict</button>
+      </form>
+
+      {% if label %}
+      <div class="result">
+        <div class="result-text">
+          <div class="pill">Prediction</div>
+          <h2 class="result-label">{{ label }}</h2>
+          <p class="confidence">Confidence: {{ confidence|round(2) }}%</p>
+        </div>
+        {% if image %}
+        <img class="preview" src="{{ image }}" alt="uploaded image" />
+        {% endif %}
+      </div>
+      {% endif %}
+    </main>
+
+    <footer class="footer">
+      <span>TensorFlow · Flask · CIFAR-10</span>
+    </footer>
+  </div>
+</body>
+</html>
