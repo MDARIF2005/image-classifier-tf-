@@ -26,7 +26,7 @@ Copy code
 1️⃣ Clone the repository
 bash
 Copy code
-git clone https://github.com/your-username/image-recognition-ai.git
+git clone https://github.com/MDARIF2005/image-classifier-tf-
 cd image-recognition-ai
 2️⃣ Create a virtual environment
 bash
